@@ -1,143 +1,193 @@
-import tracepilot from "./assets/tracepilot.png";
-import landed from "./assets/landed.png";
-import mirror from "./assets/mirror.svg";
-import fitforge from "./assets/fitforge.svg";
-import forensic from "./assets/forensic.svg";
+// All site copy lives here. Source of truth: the December 2026 full-stack
+// resume (public/Sutej_Yadavanahalli_Manjunath_Resume.pdf). Keep every
+// title, date and number in sync with it, and only add numbers that can be
+// traced to a real measurement.
 
-// ⚠️ TODO: fill these in before publishing
+export const person = {
+  name: "Sutej Yadavanahalli Manjunath",
+  shortName: "Sutej",
+  title: "Software Engineer, Backend and Full Stack",
+  location: "Bengaluru, India",
+};
+
 export const contact = {
   email: "ymsutej122@gmail.com",
   github: "https://github.com/sutejym122",
   linkedin: "https://www.linkedin.com/in/sutej-ym/",
-  // Drop your PDF at public/resume.pdf and this just works.
-  resume: "/Sutej YM Software Engineer.pdf",
+  resume: "/Sutej_Yadavanahalli_Manjunath_Resume.pdf",
 };
 
-// Scannable proof, right under the headline. Keep these verifiable.
+// Hero proof strip. Each number appears on the resume.
 export const proof = [
-  { stat: "40%", label: "faster product search at Find Me" },
-  { stat: "15 mo", label: "supporting enterprise IAM & ERP systems" },
-  { stat: "5", label: "products built end-to-end, solo" },
-  { stat: "M.S.", label: "Computer Science, SUNY Binghamton" },
+  { stat: "42%", label: "less data preprocessing time at Kwality" },
+  { stat: "55%", label: "less manual reporting effort at Kwality" },
+  { stat: "93%", label: "accuracy on 200 labelled claims in Jaanch" },
+  { stat: "94%", label: "backend test coverage in TracePilot" },
 ];
 
-// Shown beside the contact CTA so recruiters can qualify fast.
-export const lookingFor = {
-  roles: "Backend, full-stack or platform engineering",
-  level: "Roughly 2 years of professional experience",
-  stack: "Python · FastAPI · TypeScript · React · PostgreSQL · AWS",
-  // ⚠️ TODO: set your real location and work preference, and add work
-  // authorization here if you want it answered before the first call.
-  location: "Open to remote and relocation",
-};
+// Shown in the contact section so recruiters can qualify quickly.
+export const atAGlance = [
+  { label: "Looking for", value: "Backend, full-stack and product engineering roles" },
+  { label: "Currently", value: "Software Engineer, Full Stack at Kwality Transport Owners Club" },
+  { label: "Core stack", value: "Python, FastAPI, TypeScript, Node.js, React, Go, PostgreSQL" },
+  { label: "Location", value: "Bengaluru, India. Open to remote and relocation" },
+];
+
+export const roles = [
+  {
+    org: "Kwality Transport Owners Club",
+    location: "Remote",
+    stints: [{ title: "Software Engineer, Full Stack", when: "Jul 2025 – Present" }],
+    points: [
+      "Replaced manual spreadsheet consolidation of fleet fuel records with Python, Pandas and PostgreSQL pipelines that catch duplicates, missing odometer readings and inconsistent entries, cutting preprocessing time by 42%.",
+      "Built FastAPI batch jobs that write results to PostgreSQL and flag vehicles with abnormal fuel consumption for follow-up, cutting manual reporting effort by 55%.",
+      "Built and deployed the company's Next.js website for TrueFleet, its upcoming platform for fleet owners, on Vercel with enquiry forms delivered through the Resend API.",
+    ],
+    link: { label: "TrueFleet site", href: "https://true-fleet.vercel.app" },
+  },
+  {
+    org: "Find Me",
+    location: "Charlotte, NC (Remote)",
+    stints: [{ title: "Full Stack Developer Intern", when: "Nov 2024 – Jan 2025" }],
+    points: [
+      "Designed the PostgreSQL and MongoDB schemas behind store and product search, covering stores, products and in-store aisle locations.",
+      "Built Flask REST and GraphQL APIs over a Typesense product index, including the /search and /documents routes, with Redis caching frequently requested lookups.",
+      "Built the React search front end with 200 to 250 ms input debouncing, cutting redundant search requests by 40%.",
+      "Contributed to OpenTelemetry, Promtail and Grafana Loki logging so search failures could be traced across services.",
+    ],
+  },
+  {
+    org: "Cognizant Technology Solutions",
+    location: "Bengaluru, India",
+    stints: [
+      { title: "Programmer Analyst Trainee", when: "Dec 2022 – Jun 2023" },
+      { title: "Intern", when: "Apr 2022 – Aug 2022" },
+    ],
+    points: [
+      "Traced JD Edwards ERP production defects for enterprise clients through logs, SQL queries and data flows to the root cause, then fixed and validated the broken business workflow.",
+      "Wrote Terraform scripts that automated 70% of VM provisioning effort for client Cengage.",
+      "Automated repetitive account validation checks with PowerShell.",
+    ],
+  },
+];
 
 export const projects = [
   {
+    name: "Jaanch",
+    kind: "Financial claim verification engine",
+    summary:
+      "Scam messages often cite fake SEBI registrations or RBI approvals. Jaanch pulls the claims and entities out of a message, works out which regulated entity a name really refers to, checks the SEBI and RBI registries, and returns an evidence-backed report. Every finding is confirmed, contradicted, unresolved or source unavailable. It never calls a claim safe.",
+    highlights: [
+      "Built the same task twice, as a deterministic workflow and as an MCP agent with schema-validated tool calls, then benchmarked both on 200 labelled claims. The deterministic path won on accuracy, latency, token use and false entity matches.",
+      "Each registry sits behind its own adapter with retries and a circuit breaker, so one unavailable source marks its findings as unavailable instead of failing the whole check.",
+      "Redis caching holds cached p95 latency under 500 ms at 50 concurrent users. Containerized for AWS ECS Fargate.",
+    ],
+    metrics: [
+      { stat: "93%", label: "accuracy" },
+      { stat: "67%", label: "lower p95 latency" },
+      { stat: "85%", label: "fewer LLM tokens" },
+      { stat: "89%", label: "line coverage, 180 tests" },
+    ],
+    stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "pgvector", "Redis", "MCP", "Docker", "AWS ECS Fargate"],
+    links: { private: true },
+  },
+  {
     name: "TracePilot",
-    kind: "Observability platform",
-    blurb:
-      "When a service degrades, the first question is always \u201cwhat changed?\u201d TracePilot answers it. Services, releases, health checks and latency metrics all connect into one loop, so a bad metric traces straight back to the release that caused it. Built end to end: schema, API, dashboard, deploy.",
-    stack: ["FastAPI", "React", "TypeScript", "PostgreSQL"],
-    image: tracepilot,
-    featured: true,
+    kind: "Release tracking and incident platform",
+    summary:
+      "When a service degrades, the first question is what changed. TracePilot links services, deployments, health checks and incidents, so a failing check traces back to the release that caused it and the team can see whether rolling back is safe.",
+    highlights: [
+      "FastAPI REST APIs for services, deployments, health checks and incidents, with JWT auth, per-user data isolation and schema changes managed through Alembic migrations.",
+      "A scheduled health checker marks each service healthy, degraded or down, and a rollback-readiness score ties incidents to the releases behind them.",
+      "React and TypeScript dashboard, Docker for local runs, and unit and API tests at 94% backend coverage.",
+    ],
+    metrics: [{ stat: "94%", label: "backend test coverage" }],
+    stack: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Alembic", "APScheduler", "Pytest", "React", "TypeScript", "Docker"],
     links: {
       demo: "https://trace-pilot-two.vercel.app",
       source: "https://github.com/sutejym122/TracePilot",
     },
   },
   {
-    name: "Landed",
-    kind: "Job search tracker",
-    blurb:
-      "A spreadsheet tells you what you applied to. It does not tell you that your response rate fell the week you stopped writing cover letters, or that eight applications have gone quiet long enough to chase. Landed tracks applications on a board, derives funnel and response-rate analytics from stage history, and checks any posting against your skills.",
-    stack: ["FastAPI", "React", "SQLAlchemy", "SQLite"],
-    image: landed,
-    featured: true,
-    links: {
-      demo: "https://landed-five.vercel.app",
-      source: "https://github.com/sutejym122/landed",
-    },
+    name: "OpenLoop",
+    kind: "Follow-through tracker for Gmail",
+    summary:
+      "Refunds, replies and deadlines get buried in email. OpenLoop connects to Gmail through Google OAuth, uses an LLM to find the things still waiting on someone, and tracks each one until it is closed.",
+    highlights: [
+      "Modular Go backend on PostgreSQL with incremental Gmail sync, so each run only processes mail it has not seen.",
+      "LLM extraction through Claude or OpenAI merges related emails into one item and handles timezone-aware deadlines.",
+      "Nothing is tracked or sent on its own. Extracted items and follow-ups wait for the user's approval in a React and TypeScript dashboard.",
+    ],
+    metrics: [],
+    stack: ["Go", "PostgreSQL", "React", "TypeScript", "TanStack Query", "Google OAuth", "Claude API", "OpenAI API"],
+    links: { source: "https://github.com/sutejym122/openloop" },
   },
   {
     name: "Mirror",
-    kind: "LLM evaluation harness",
-    blurb:
-      "LLM output degrades quietly. A prompt tweak passes review and breaks extraction two weeks later. Mirror treats prompts like code: versioned test suites, scored responses, and a hard pass or fail against a saved baseline, so regressions block the build instead of reaching users.",
-    stack: ["Python", "SQLAlchemy", "CLI"],
-    image: mirror,
-    featured: true,
+    kind: "Regression testing for LLM prompts",
+    summary:
+      "A prompt tweak can pass review and quietly break extraction weeks later. Mirror treats prompts like code, with YAML test suites, scored responses and a pass or fail against a saved baseline that can block a pull request.",
+    highlights: [
+      "Structural, field-accuracy and similarity scorers combine into a weighted score for every case.",
+      "The gate fails on a score floor, an aggregate regression, or any previously passing case that now fails, with baselines scoped to suite and prompt version.",
+      "Python CLI with run history in SQLite and a GitHub Actions workflow that blocks the pull request on regression.",
+    ],
+    metrics: [{ stat: "90%", label: "test coverage, 85 tests" }],
+    stack: ["Python", "SQLite", "SQLAlchemy", "YAML", "Pytest", "GitHub Actions"],
     links: { source: "https://github.com/sutejym122/mirror" },
-  },
-  {
-    name: "FitForge",
-    kind: "iOS app",
-    blurb:
-      "A native iOS companion for training and nutrition. Pulls activity from HealthKit, generates meal plans against calorie and macro targets through a FastAPI service, and surfaces streaks and weekly insight on the home screen through WidgetKit.",
-    stack: ["SwiftUI", "HealthKit", "WidgetKit", "FastAPI"],
-    image: fitforge,
-    links: { source: "https://github.com/sutejym122/FitForge-iOS" },
-  },
-  {
-    name: "Forensic Face Sketch",
-    kind: "Desktop application",
-    blurb:
-      "Assembles composite suspect sketches from individual facial features, encodes them, then ranks them against a stored record set using cloud face recognition. Turns a manual sketch and compare workflow into a searchable one.",
-    stack: ["JavaFX", "AWS Rekognition", "AWS S3"],
-    image: forensic,
-    links: { source: "https://github.com/sutejym122/Forensic-Face-Sketch" },
   },
 ];
 
-export const roles = [
+// Smaller cards under the featured projects.
+export const moreProjects = [
   {
-    // ⚠️ TODO: confirm exact months
-    when: "Aug 2025 - Feb 2026",
-    title: "Research Intern",
-    org: "Binghamton University, School of Computing",
-    points: [
-      "Built the MAPS feature for OPRA, an open-source Django platform for preference reporting, voting and resource allocation used in departmental research.",
-      "Designed a PostGIS-backed Django REST Framework API serving district, election and map-layer data, including an importer for real New Jersey congressional-district geometries.",
-      "Built the front end with React and Leaflet: an interactive district map, a filterable selection sidebar and a vote distribution panel.",
-    ],
+    name: "OPRA MAPS",
+    kind: "Research project, Binghamton University",
+    summary:
+      "Built the MAPS feature for OPRA, an open-source Django platform for preference reporting, voting and allocation. A PostGIS-backed Django REST Framework API serves district, election and map-layer data, including an importer for real New Jersey congressional district geometries, and a React and Leaflet map shows candidate-colored districts with per-district vote statistics.",
+    stack: ["Django REST Framework", "PostGIS", "PostgreSQL", "React", "Leaflet"],
+    links: {},
   },
   {
-    // ⚠️ TODO: confirm exact months
-    when: "2023",
-    title: "Software Developer",
-    org: "Find Me",
-    points: [
-      "Built store and product search end to end, covering the React front end, Flask REST endpoints, Typesense indexing, and the full PostgreSQL and MongoDB schema behind it.",
-      "Cut search latency by 40% by debouncing input ahead of the search API.",
-      "Contributed to observability integration work across OpenTelemetry, Promtail and Grafana Loki.",
-    ],
-  },
-  {
-    when: "Mar 2022 - Jun 2023",
-    title: "Programmer Analyst",
-    org: "Cognizant Technology Solutions",
-    points: [
-      "Supported enterprise identity and ERP systems, covering Azure Active Directory access troubleshooting and configuration validation alongside JD Edwards production issue investigation across logs, SQL and data flows.",
-      "Automated repetitive administration and validation work with PowerShell, and handled integration tasks spanning AWS S3 and Azure Blob Storage.",
-      "Converted from a nine-month internship into the full-time role.",
-    ],
+    name: "FitForge",
+    kind: "iOS app with a FastAPI backend",
+    summary:
+      "Native SwiftUI app for training and nutrition. A FastAPI service keeps the OpenAI key on the server and generates structured 7-day meal plans against each user's calorie and macro targets. HealthKit supplies activity data and WidgetKit puts streaks on the home screen.",
+    stack: ["SwiftUI", "HealthKit", "WidgetKit", "Python", "FastAPI", "OpenAI API"],
+    links: { source: "https://github.com/sutejym122/FitForge-iOS" },
   },
 ];
 
 export const skills = [
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Go", "SQL", "Swift"] },
   {
-    group: "Languages",
-    items: ["Python", "TypeScript", "JavaScript", "Swift", "SQL"],
+    group: "Backend and APIs",
+    items: ["FastAPI", "Flask", "Django REST Framework", "Node.js", "Express", "REST", "GraphQL", "JWT and OAuth 2.0"],
+  },
+  { group: "Frontend", items: ["React", "Next.js", "TanStack Query", "Vite", "Leaflet", "SwiftUI"] },
+  {
+    group: "Data",
+    items: ["PostgreSQL", "PostGIS", "pgvector", "MongoDB", "Redis", "SQLite", "Typesense", "Alembic migrations"],
   },
   {
-    group: "Backend",
-    items: ["FastAPI", "Flask", "Django", "PostgreSQL", "MongoDB"],
+    group: "Testing and delivery",
+    items: ["Pytest", "GitHub Actions CI", "Docker", "Git and code review", "OpenTelemetry", "Grafana Loki"],
   },
   {
-    group: "Frontend",
-    items: ["React", "Angular", "SwiftUI", "HTML & CSS"],
+    group: "Cloud and AI",
+    items: ["AWS (ECS Fargate, S3, CloudWatch)", "Vercel", "Kubernetes", "Terraform", "OpenAI and Claude APIs", "MCP and RAG"],
+  },
+];
+
+export const education = [
+  {
+    school: "State University of New York at Binghamton",
+    degree: "Master of Science in Computer Science",
+    when: "Aug 2023 – May 2025",
   },
   {
-    group: "Platform",
-    items: ["AWS", "Docker", "Git", "OpenTelemetry"],
+    school: "Visvesvaraya Technological University",
+    degree: "Bachelor of Engineering in Computer Science",
+    when: "Aug 2018 – Jun 2022",
   },
 ];
