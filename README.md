@@ -49,23 +49,18 @@ src/content.js
 
 This includes:
 
-- Projects
 - Work experience
-- Skills
-- Contact information
-- External links
+- Featured projects and their measured results
+- Skills and education
+- Contact details and the recruiter summary
 
-Project assets and images are stored in:
+The content mirrors my resume. When the resume changes, update `src/content.js` and replace the PDF together.
 
-```text
-src/assets/
-```
-
-Static files, including my resume, are stored in:
-
-```text
-public/
-```
+- Resume PDF served by the site: `public/Sutej_Yadavanahalli_Manjunath_Resume.pdf`
+- Resume LaTeX source: `resume/Sutej_Yadavanahalli_Manjunath_Resume.tex` (build with `pdflatex`)
+- Social preview image: `public/og-image.png`
+- SEO metadata and structured data: `index.html`, `public/robots.txt`, `public/sitemap.xml`
+- Redirects and headers: `vercel.json` (the old resume path redirects to the new PDF)
 
 ## Design
 
@@ -76,8 +71,8 @@ Key implementation details include:
 - Responsive layouts for desktop and mobile
 - Native system font stack
 - Reusable design tokens and accent styling in `src/index.css`
-- Scroll-based reveal animations using `IntersectionObserver`
-- Support for `prefers-reduced-motion`
+- Short scroll-based reveals using `IntersectionObserver`, turned off under `prefers-reduced-motion`
+- Skip link, visible keyboard focus and WCAG AA color contrast (checked with axe)
 - Lightweight client-side implementation without additional animation or 3D libraries
 
 ## Deployment

@@ -1,0 +1,99 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[top=0.2in,bottom=0.2in,left=0.5in,right=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=black,pdftitle={Sutej Yadavanahalli Manjunath Resume},pdfauthor={Sutej Yadavanahalli Manjunath}}
+\titleformat{\section}{\large\bfseries\uppercase}{}{0em}{}[\titlerule]
+\titlespacing{\section}{0pt}{9pt}{4pt}
+\titleformat{\subsection}{\bfseries}{}{0em}{}
+\titlespacing{\subsection}{0pt}{5pt}{1pt}
+\setlist{nosep, leftmargin=*, itemsep=2pt, parsep=0pt, topsep=0pt, partopsep=0pt}
+\renewcommand{\labelitemi}{-}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\begin{document}
+
+\begin{center}
+{\Large\bfseries SUTEJ YADAVANAHALLI MANJUNATH}\\[3pt]
++91 9663044040 \ $|$ \ \href{mailto:ymsutej122@gmail.com}{ymsutej122@gmail.com} \ $|$ \ \href{https://www.linkedin.com/in/sutej-ym/}{\underline{LinkedIn}} \ $|$ \
+\href{https://github.com/sutejym122}{\underline{GitHub}} \ $|$ \ \href{https://sutejportfolio-rho.vercel.app}{\underline{Portfolio}}
+\end{center}
+
+\section{Summary}
+\noindent Backend leaning full stack engineer experienced in building Python and TypeScript services on PostgreSQL, from production data pipelines and FastAPI batch jobs to REST and GraphQL APIs, React front ends, and LLM workflows measured against labelled benchmarks. Comfortable owning a feature from schema to tests, CI, and deployment.
+
+\section{Professional Experience}
+
+\subsection{Kwality Transport Owners Club Private Limited \hfill Jul 2025 -- Present}
+\noindent\textit{Software Engineer, Full Stack} \hfill \textit{Remote}
+\begin{itemize}
+\item Replaced manual spreadsheet consolidation of fleet fuel records with Python, Pandas, and PostgreSQL pipelines that catch duplicates, missing odometer readings, and inconsistent entries, cutting preprocessing time by 42\%.
+\item Cut manual reporting effort by 55\% with FastAPI batch jobs that write to PostgreSQL and flag abnormal fuel use.
+\item Built and deployed the Next.js site for TrueFleet, the company's upcoming fleet-owner platform, on Vercel with Resend.
+\end{itemize}
+
+\subsection{Find Me \hfill Nov 2024 -- Jan 2025}
+\noindent\textit{Full Stack Developer Intern} \hfill \textit{Charlotte, NC (Remote)}
+\begin{itemize}
+\item Designed the PostgreSQL and MongoDB schemas and built Flask REST and GraphQL APIs over a Typesense product index, with Redis caching frequently requested lookups.
+\item Built the React search front end with 200 to 250 ms input debouncing, cutting redundant search requests by 40\%.
+\item Contributed to OpenTelemetry, Promtail, and Grafana Loki logging so search failures could be traced across services.
+\end{itemize}
+
+\subsection{Cognizant Technology Solutions \hfill \textit{Bengaluru, India}}
+\noindent
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}} l r}
+\textit{Programmer Analyst Trainee} & Dec 2022 -- Jun 2023 \\
+\textit{Intern} & Apr 2022 -- Aug 2022 \\
+\end{tabular*}
+\begin{itemize}
+\item Traced JD Edwards ERP production defects for enterprise clients through logs, SQL queries, and data flows to the root cause, then fixed and validated the broken workflow.
+\item Automated 70\% of VM provisioning effort for client Cengage with Terraform, and scripted account checks in PowerShell.
+\end{itemize}
+
+\section{Projects}
+\subsection{Jaanch \ $|$ \ Financial Claim Verification Engine}
+\noindent\textit{TypeScript, Node.js, Express, PostgreSQL, pgvector, Redis, MCP, Docker, AWS (ECS Fargate, S3, CloudWatch)}
+\begin{itemize}
+\item Built an engine that checks suspicious financial claims against SEBI and RBI registries through fault-isolated adapters with retries and circuit breakers, combining entity resolution, regulatory RAG, and deterministic validation.
+\item Benchmarked a deterministic workflow against an MCP agent on 200 labelled claims, reaching 93\% accuracy while cutting p95 latency by 67\% and LLM tokens by 85\%, covered by 180 tests at 89\% line coverage.
+\end{itemize}
+
+\subsection{TracePilot \ $|$ \ Release Tracking and Incident Platform \hfill \normalfont\href{https://trace-pilot-two.vercel.app}{\underline{Link to Project}}}
+\noindent\textit{Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, APScheduler, Pytest, React, TypeScript, Docker}
+\begin{itemize}
+\item Built REST APIs for services, deployments, health checks, and incidents with JWT auth and per-user data isolation, managing schema changes through Alembic migrations.
+\item Wrote a scheduled health checker and a rollback-readiness score linking incidents to releases, with 94\% test coverage.
+\end{itemize}
+
+\subsection{OpenLoop \ $|$ \ Follow-Through Tracker for Gmail \hfill \normalfont\href{https://github.com/sutejym122/openloop}{\underline{Link to Project}}}
+\noindent\textit{Go, PostgreSQL, React, TypeScript, TanStack Query, Google OAuth, Claude API, OpenAI API}
+\begin{itemize}
+\item Built a modular Go backend that syncs Gmail incrementally through Google OAuth and uses an LLM to track pending refunds, replies, and deadlines, with every item held for user approval in a React dashboard.
+\end{itemize}
+
+\subsection{Mirror \ $|$ \ Regression Testing for LLM Prompts \hfill \normalfont\href{https://github.com/sutejym122/mirror}{\underline{Link to Project}}}
+\noindent\textit{Python, SQLite, SQLAlchemy, YAML, Pytest, GitHub Actions}
+\begin{itemize}
+\item Wrote a Python CLI that runs YAML test suites against LLM prompts, scores each case against a saved baseline, and blocks pull requests in GitHub Actions on regression, with 90\% test coverage.
+\end{itemize}
+
+\section{Technical Skills}
+\noindent\textbf{Languages:} Python, TypeScript, JavaScript, Go, SQL, Swift\\
+\textbf{Backend \& APIs:} FastAPI, Flask, Django REST Framework, Node.js, Express, REST APIs, GraphQL, JWT, OAuth\\
+\textbf{Frontend:} React, Next.js, TanStack Query, Vite, Leaflet, SwiftUI\\
+\textbf{Databases:} PostgreSQL, PostGIS, pgvector, MongoDB, Redis, SQLite, Typesense, Alembic Migrations\\
+\textbf{Testing \& Delivery:} Pytest, GitHub Actions CI/CD, Docker, Git, OpenTelemetry, Grafana Loki\\
+\textbf{Cloud \& AI:} AWS (ECS Fargate, S3, CloudWatch), Kubernetes, Terraform, OpenAI and Claude APIs, MCP, RAG
+
+\section{Education}
+\noindent\textbf{State University of New York at Binghamton} \ $|$ \ \textit{M.S. in Computer Science} \hfill Aug 2023 -- May 2025\\
+\textbf{Visvesvaraya Technological University} \ $|$ \ \textit{B.E. in Computer Science} \hfill Aug 2018 -- Jun 2022
+
+\end{document}
