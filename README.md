@@ -58,6 +58,7 @@ The content mirrors my resume. When the resume changes, update `src/content.js` 
 
 - Resume PDF served by the site: `public/Sutej_Yadavanahalli_Manjunath_Resume.pdf`
 - Resume LaTeX source: `resume/Sutej_Yadavanahalli_Manjunath_Resume.tex` (build with `pdflatex`)
+- Project visuals: `src/assets/projects/` (real screenshots and CLI output from each project's repository, plus pipeline diagrams; Jaanch's repository is private)
 - Social preview image: `public/og-image.png`
 - SEO metadata and structured data: `index.html`, `public/robots.txt`, `public/sitemap.xml`
 - Redirects and headers: `vercel.json` (the old resume path redirects to the new PDF)
@@ -69,7 +70,7 @@ The portfolio was designed and implemented with a lightweight, responsive approa
 Key implementation details include:
 
 - Responsive layouts for desktop and mobile
-- Native system font stack
+- Native system font stack, with monochrome technology icons from `simple-icons`
 - Reusable design tokens and accent styling in `src/index.css`
 - Short scroll-based reveals using `IntersectionObserver`, turned off under `prefers-reduced-motion`
 - Skip link, visible keyboard focus and WCAG AA color contrast (checked with axe)

@@ -1,3 +1,10 @@
+import tracepilotImg from "./assets/projects/tracepilot.webp";
+import jaanchImg from "./assets/projects/jaanch.webp";
+import openloopImg from "./assets/projects/openloop.webp";
+import mirrorImg from "./assets/projects/mirror.webp";
+import fitforgeImg from "./assets/projects/fitforge.webp";
+import mapsImg from "./assets/projects/maps.webp";
+
 // All site copy lives here. Source of truth: the December 2026 full-stack
 // resume (public/Sutej_Yadavanahalli_Manjunath_Resume.pdf). Keep every
 // title, date and number in sync with it, and only add numbers that can be
@@ -17,14 +24,6 @@ export const contact = {
   resume: "/Sutej_Yadavanahalli_Manjunath_Resume.pdf",
 };
 
-// Hero proof strip. Each number appears on the resume.
-export const proof = [
-  { stat: "42%", label: "less data preprocessing time at Kwality" },
-  { stat: "55%", label: "less manual reporting effort at Kwality" },
-  { stat: "93%", label: "accuracy on 200 labelled claims in Jaanch" },
-  { stat: "94%", label: "backend test coverage in TracePilot" },
-];
-
 // Shown in the contact section so recruiters can qualify quickly.
 export const atAGlance = [
   { label: "Looking for", value: "Backend, full-stack and product engineering roles" },
@@ -38,6 +37,10 @@ export const roles = [
     org: "Kwality Transport Owners Club",
     location: "Remote",
     stints: [{ title: "Software Engineer, Full Stack", when: "Jul 2025 – Present" }],
+    stats: [
+      { stat: "42%", label: "less data preprocessing time" },
+      { stat: "55%", label: "less manual reporting effort" },
+    ],
     points: [
       "Replaced manual spreadsheet consolidation of fleet fuel records with Python, Pandas and PostgreSQL pipelines that catch duplicates, missing odometer readings and inconsistent entries, cutting preprocessing time by 42%.",
       "Built FastAPI batch jobs that write results to PostgreSQL and flag vehicles with abnormal fuel consumption for follow-up, cutting manual reporting effort by 55%.",
@@ -49,12 +52,14 @@ export const roles = [
     org: "Find Me",
     location: "Charlotte, NC (Remote)",
     stints: [{ title: "Full Stack Developer Intern", when: "Nov 2024 – Jan 2025" }],
+    stats: [{ stat: "40%", label: "fewer redundant search requests" }],
     points: [
       "Designed the PostgreSQL and MongoDB schemas behind store and product search, covering stores, products and in-store aisle locations.",
       "Built Flask REST and GraphQL APIs over a Typesense product index, including the /search and /documents routes, with Redis caching frequently requested lookups.",
       "Built the React search front end with 200 to 250 ms input debouncing, cutting redundant search requests by 40%.",
       "Contributed to OpenTelemetry, Promtail and Grafana Loki logging so search failures could be traced across services.",
     ],
+    link: { label: "fyndme.net", href: "https://fyndme.net" },
   },
   {
     org: "Cognizant Technology Solutions",
@@ -63,6 +68,7 @@ export const roles = [
       { title: "Programmer Analyst Trainee", when: "Dec 2022 – Jun 2023" },
       { title: "Intern", when: "Apr 2022 – Aug 2022" },
     ],
+    stats: [{ stat: "70%", label: "less VM provisioning effort" }],
     points: [
       "Traced JD Edwards ERP production defects for enterprise clients through logs, SQL queries and data flows to the root cause, then fixed and validated the broken business workflow.",
       "Wrote Terraform scripts that automated 70% of VM provisioning effort for client Cengage.",
@@ -90,6 +96,9 @@ export const projects = [
     ],
     stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "pgvector", "Redis", "MCP", "Docker", "AWS ECS Fargate"],
     links: { private: true },
+    image: jaanchImg,
+    alt: "Jaanch pipeline: a suspicious message goes through claim extraction and entity resolution, then SEBI, RBI and regulatory guidance adapters, then deterministic validation, ending in a report where each finding is confirmed, contradicted, unresolved or source unavailable.",
+    caption: "How a check flows through the engine. The repository is private.",
   },
   {
     name: "TracePilot",
@@ -107,6 +116,9 @@ export const projects = [
       demo: "https://trace-pilot-two.vercel.app",
       source: "https://github.com/sutejym122/TracePilot",
     },
+    image: tracepilotImg,
+    alt: "TracePilot dashboard with service health, releases and incidents, and a release readiness page scoring a release 100 out of 100 across five checks.",
+    caption: "Dashboard and release readiness, from the project's own screenshots.",
   },
   {
     name: "OpenLoop",
@@ -121,6 +133,9 @@ export const projects = [
     metrics: [],
     stack: ["Go", "PostgreSQL", "React", "TypeScript", "TanStack Query", "Google OAuth", "Claude API", "OpenAI API"],
     links: { source: "https://github.com/sutejym122/openloop" },
+    image: openloopImg,
+    alt: "OpenLoop Today view listing items that need attention, such as a bill due tomorrow and a subscription renewal, and items it is waiting on, such as a refund.",
+    caption: "The Today view, running on the app's built-in sample data.",
   },
   {
     name: "Mirror",
@@ -135,6 +150,9 @@ export const projects = [
     metrics: [{ stat: "90%", label: "test coverage, 85 tests" }],
     stack: ["Python", "SQLite", "SQLAlchemy", "YAML", "Pytest", "GitHub Actions"],
     links: { source: "https://github.com/sutejym122/mirror" },
+    image: mirrorImg,
+    alt: "Terminal output of mirror run: 34 cases passed, 4 regressed, score fell from 1.000 to 0.927, the gate failed and the process exited with code 1.",
+    caption: "Real output from the repository's reproducible mock-provider demo.",
   },
 ];
 
@@ -147,6 +165,9 @@ export const moreProjects = [
       "Built the MAPS feature for OPRA, an open-source Django platform for preference reporting, voting and allocation. A PostGIS-backed Django REST Framework API serves district, election and map-layer data, including an importer for real New Jersey congressional district geometries, and a React and Leaflet map shows candidate-colored districts with per-district vote statistics.",
     stack: ["Django REST Framework", "PostGIS", "PostgreSQL", "React", "Leaflet"],
     links: {},
+    image: mapsImg,
+    alt: "MAPS data flow: New Jersey district geometries are imported into PostGIS, served by a Django REST Framework API, and shown on a React and Leaflet map.",
+    caption: "Data flow of the MAPS feature.",
   },
   {
     name: "FitForge",
@@ -155,28 +176,23 @@ export const moreProjects = [
       "Native SwiftUI app for training and nutrition. A FastAPI service keeps the OpenAI key on the server and generates structured 7-day meal plans against each user's calorie and macro targets. HealthKit supplies activity data and WidgetKit puts streaks on the home screen.",
     stack: ["SwiftUI", "HealthKit", "WidgetKit", "Python", "FastAPI", "OpenAI API"],
     links: { source: "https://github.com/sutejym122/FitForge-iOS" },
+    image: fitforgeImg,
+    alt: "FitForge Meal Plan screen with a 7-day plan and meal check-offs, beside the FastAPI request and response contract for generating a plan.",
+    caption: "Meal Plan screen recreated from the SwiftUI source with example meals, beside the API contract.",
   },
 ];
 
-export const skills = [
-  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "Go", "SQL", "Swift"] },
-  {
-    group: "Backend and APIs",
-    items: ["FastAPI", "Flask", "Django REST Framework", "Node.js", "Express", "REST", "GraphQL", "JWT and OAuth 2.0"],
-  },
-  { group: "Frontend", items: ["React", "Next.js", "TanStack Query", "Vite", "Leaflet", "SwiftUI"] },
-  {
-    group: "Data",
-    items: ["PostgreSQL", "PostGIS", "pgvector", "MongoDB", "Redis", "SQLite", "Typesense", "Alembic migrations"],
-  },
-  {
-    group: "Testing and delivery",
-    items: ["Pytest", "GitHub Actions CI", "Docker", "Git and code review", "OpenTelemetry", "Grafana Loki"],
-  },
-  {
-    group: "Cloud and AI",
-    items: ["AWS (ECS Fargate, S3, CloudWatch)", "Vercel", "Kubernetes", "Terraform", "OpenAI and Claude APIs", "MCP and RAG"],
-  },
+// Core stack shown with monochrome icons; the rest grouped by area.
+export const coreSkills = ["Python", "TypeScript", "Go", "FastAPI", "Node.js", "React", "PostgreSQL", "Docker"];
+
+export const skillGroups = [
+  { group: "Backend", items: ["Flask", "Django REST Framework", "Express", "REST", "GraphQL", "JWT", "OAuth 2.0"] },
+  { group: "Frontend and mobile", items: ["JavaScript", "Next.js", "TanStack Query", "Vite", "Leaflet", "Swift", "SwiftUI"] },
+  { group: "Data", items: ["SQL", "PostGIS", "pgvector", "MongoDB", "Redis", "SQLite", "Typesense", "Alembic"] },
+  { group: "Cloud and infrastructure", items: ["AWS ECS Fargate", "S3", "CloudWatch", "Kubernetes", "Terraform", "Vercel"] },
+  { group: "AI engineering", items: ["OpenAI API", "Claude API", "MCP", "RAG"] },
+  { group: "Testing and CI", items: ["Pytest", "GitHub Actions", "Code review"] },
+  { group: "Observability", items: ["OpenTelemetry", "Grafana Loki", "Promtail"] },
 ];
 
 export const education = [

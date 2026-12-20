@@ -1,18 +1,38 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  siPython,
+  siTypescript,
+  siGo,
+  siFastapi,
+  siNodedotjs,
+  siReact,
+  siPostgresql,
+  siDocker,
+} from "simple-icons";
+import {
   person,
   contact,
-  proof,
   atAGlance,
   roles,
   projects,
   moreProjects,
-  skills,
+  coreSkills,
+  skillGroups,
   education,
 } from "./content";
-import heroShot from "./assets/tracepilot.webp";
 
-/* Fades children in once they scroll into view. Disabled for reduced motion. */
+const ICONS = {
+  Python: siPython,
+  TypeScript: siTypescript,
+  Go: siGo,
+  FastAPI: siFastapi,
+  "Node.js": siNodedotjs,
+  React: siReact,
+  PostgreSQL: siPostgresql,
+  Docker: siDocker,
+};
+
+/* Fades children in once they scroll into view. Off under reduced motion. */
 function Reveal({ children, className = "", delay = 0 }) {
   const ref = useRef(null);
   const [seen, setSeen] = useState(
@@ -115,24 +135,28 @@ function Nav() {
 function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="wrap">
+      <div className="wrap hero-inner">
         <Reveal>
-          <p className="hero-availability">
-            <span className="dot" aria-hidden="true" />
-            Open to backend and full-stack roles
+          <p className="hero-kicker">
+            <span className="kicker-part">
+              <span className="dot" aria-hidden="true" />
+              Software engineer in {person.location.split(",")[0]}
+            </span>
+            <span className="kicker-sep" aria-hidden="true">
+              ·
+            </span>
+            <span className="kicker-part">Open to new roles</span>
           </p>
         </Reveal>
         <Reveal delay={60}>
-          <h1 className="display" id="hero-title">
-            I build backend services and the products that run on them.
+          <h1 className="hero-name" id="hero-title">
+            {person.name}
           </h1>
         </Reveal>
         <Reveal delay={120}>
-          <p className="lead">
-            I&rsquo;m {person.name}, a software engineer in Bengaluru working in Python, TypeScript
-            and Go. At Kwality Transport Owners Club I replaced manual fuel reporting with Python and
-            PostgreSQL pipelines and FastAPI jobs. On my own projects I design, test and measure
-            systems end to end.
+          <p className="hero-lead">
+            I build backend services, data pipelines and the products that run on them, mostly in
+            Python, TypeScript and Go.
           </p>
         </Reveal>
         <Reveal delay={180}>
@@ -140,44 +164,12 @@ function Hero() {
             <ExternalLink className="btn btn-primary" href={contact.resume}>
               View resume
             </ExternalLink>
-            <a className="btn btn-ghost" href="#projects">
-              See projects
-            </a>
             <a className="btn btn-plain" href={`mailto:${contact.email}`}>
               Email me
             </a>
           </div>
         </Reveal>
-        <Reveal delay={220}>
-          <ul className="proof" aria-label="Results">
-            {proof.map((p) => (
-              <li key={p.label}>
-                <span className="proof-stat">{p.stat}</span>
-                <span className="proof-label">{p.label}</span>
-              </li>
-            ))}
-          </ul>
-        </Reveal>
       </div>
-
-      <Reveal delay={260}>
-        <figure className="hero-shot">
-          <div className="hero-shot-frame">
-            <div className="hero-shot-bar" aria-hidden="true">
-              <i style={{ background: "#ff5f57" }} />
-              <i style={{ background: "#febc2e" }} />
-              <i style={{ background: "#28c840" }} />
-            </div>
-            <img
-              src={heroShot}
-              alt="TracePilot dashboard showing service health, recent deployments and open incidents"
-              width="1920"
-              height="1052"
-              fetchPriority="high"
-            />
-          </div>
-        </figure>
-      </Reveal>
     </section>
   );
 }
@@ -196,15 +188,25 @@ function SectionHead({ id, eyebrow, title, lead }) {
   );
 }
 
+function Stats({ items, className = "" }) {
+  if (!items || items.length === 0) return null;
+  return (
+    <dl className={`stats ${className}`}>
+      {items.map((m) => (
+        <div key={m.label}>
+          <dt>{m.label}</dt>
+          <dd>{m.stat}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
 function Experience() {
   return (
     <section className="section section-tint" id="experience" aria-labelledby="experience-title">
       <div className="wrap">
-        <SectionHead
-          id="experience-title"
-          eyebrow="Experience"
-          title="Where I've worked."
-        />
+        <SectionHead id="experience-title" eyebrow="Experience" title="Where I've worked." />
 
         <ol className="roles">
           {roles.map((role) => (
@@ -219,14 +221,15 @@ function Experience() {
                     ))}
                     <p className="role-loc">{role.location}</p>
                   </div>
-                  <div>
+                  <div className="role-main">
                     <h3 className="h3">{role.org}</h3>
                     {role.stints.map((s) => (
                       <p className="role-title" key={s.title}>
                         {s.title}
-                        <span className="role-when-inline"> · {s.when}</span>
+                        <span className="role-when-inline">{s.when}</span>
                       </p>
                     ))}
+                    <Stats items={role.stats} className="role-stats" />
                     <ul className="role-points">
                       {role.points.map((pt) => (
                         <li key={pt}>{pt}</li>
@@ -249,9 +252,7 @@ function Experience() {
 }
 
 function ProjectLinks({ links }) {
-  if (links.private) {
-    return <span className="link-muted">Private repository</span>;
-  }
+  if (links.private) return <span className="link-muted">Private repository</span>;
   if (!links.demo && !links.source) return null;
   return (
     <>
@@ -269,62 +270,79 @@ function ProjectLinks({ links }) {
   );
 }
 
-function Project({ project }) {
-  const { name, kind, summary, highlights, metrics, stack, links } = project;
+function Visual({ project }) {
   return (
-    <article className="project project-featured">
-      <div className="project-main">
-        <p className="project-eyebrow">{kind}</p>
-        <h3 className="h3">{name}</h3>
-        <p className="body project-summary">{summary}</p>
-        <ul className="highlights">
-          {highlights.map((h) => (
-            <li key={h}>{h}</li>
-          ))}
-        </ul>
-      </div>
+    <figure className="visual">
+      <a href={project.image} target="_blank" rel="noopener noreferrer" className="visual-link">
+        <img
+          src={project.image}
+          alt={project.alt}
+          width="1600"
+          height="1200"
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="sr-only"> (open full-size image in a new tab)</span>
+      </a>
+      <figcaption>{project.caption}</figcaption>
+    </figure>
+  );
+}
 
-      <div className="project-aside">
-        {metrics.length > 0 && (
-          <dl className="metrics">
-            {metrics.map((m) => (
-              <div key={m.label}>
-                <dt>{m.label}</dt>
-                <dd>{m.stat}</dd>
-              </div>
+function Showcase({ project, index }) {
+  const { name, kind, summary, highlights, metrics, stack, links } = project;
+  const hasLinks = links.demo || links.source || links.private;
+  return (
+    <article className={`showcase ${index % 2 ? "flip" : ""}`} aria-labelledby={`p-${index}`}>
+      <Reveal className="showcase-visual">
+        <Visual project={project} />
+      </Reveal>
+      <Reveal className="showcase-text" delay={60}>
+        <p className="project-eyebrow">{kind}</p>
+        <h3 className="showcase-title" id={`p-${index}`}>
+          {name}
+        </h3>
+        <p className="body">{summary}</p>
+        <Stats items={metrics.slice(0, 3)} className="project-stats" />
+        <p className="stack-line">
+          <span className="sr-only">Built with: </span>
+          {stack.join(" · ")}
+        </p>
+        <details className="details">
+          <summary>Engineering details</summary>
+          <ul className="highlights">
+            {highlights.map((h) => (
+              <li key={h}>{h}</li>
             ))}
-          </dl>
+          </ul>
+          {metrics.length > 3 && <Stats items={metrics.slice(3)} className="project-stats" />}
+        </details>
+        {hasLinks && (
+          <div className="project-links">
+            <ProjectLinks links={links} />
+          </div>
         )}
-        <ul className="project-meta" aria-label={`${name} tech stack`}>
-          {stack.map((s) => (
-            <li className="chip" key={s}>
-              {s}
-            </li>
-          ))}
-        </ul>
-        <div className="project-links">
-          <ProjectLinks links={links} />
-        </div>
-      </div>
+      </Reveal>
     </article>
   );
 }
 
-function SmallProject({ project }) {
+function SmallProject({ project, index }) {
   const { name, kind, summary, stack, links } = project;
+  const hasLinks = links.demo || links.source || links.private;
   return (
-    <article className="project project-small">
+    <article className="mini" aria-labelledby={`m-${index}`}>
+      <Visual project={project} />
       <p className="project-eyebrow">{kind}</p>
-      <h3 className="h4">{name}</h3>
-      <p className="body project-summary">{summary}</p>
-      <ul className="project-meta" aria-label={`${name} tech stack`}>
-        {stack.map((s) => (
-          <li className="chip" key={s}>
-            {s}
-          </li>
-        ))}
-      </ul>
-      {(links.demo || links.source || links.private) && (
+      <h3 className="h4" id={`m-${index}`}>
+        {name}
+      </h3>
+      <p className="body">{summary}</p>
+      <p className="stack-line">
+        <span className="sr-only">Built with: </span>
+        {stack.join(" · ")}
+      </p>
+      {hasLinks && (
         <div className="project-links">
           <ProjectLinks links={links} />
         </div>
@@ -340,28 +358,36 @@ function Projects() {
         <SectionHead
           id="projects-title"
           eyebrow="Projects"
-          title="Things I've built and measured."
-          lead="Personal projects where I owned the design, the code and the tests. Numbers come from each project's own benchmarks and test reports."
+          title="Things I've built."
+          lead="Each one designed, coded and tested end to end. Numbers come from the projects' own benchmarks and test reports."
         />
 
-        <div className="projects">
-          {projects.map((p) => (
-            <Reveal key={p.name}>
-              <Project project={p} />
-            </Reveal>
+        <div className="showcases">
+          {projects.map((p, i) => (
+            <Showcase key={p.name} project={p} index={i} />
           ))}
         </div>
 
         <h3 className="subhead">More work</h3>
-        <div className="projects">
-          {moreProjects.map((p) => (
-            <Reveal key={p.name}>
-              <SmallProject project={p} />
+        <div className="minis">
+          {moreProjects.map((p, i) => (
+            <Reveal key={p.name} delay={i * 60}>
+              <SmallProject project={p} index={i} />
             </Reveal>
           ))}
         </div>
       </div>
     </section>
+  );
+}
+
+function Icon({ name }) {
+  const icon = ICONS[name];
+  if (!icon) return null;
+  return (
+    <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" focusable="false">
+      <path d={icon.path} fill="currentColor" />
+    </svg>
   );
 }
 
@@ -372,36 +398,25 @@ function Skills() {
         <SectionHead id="skills-title" eyebrow="Skills" title="What I work with." />
 
         <Reveal>
-          <div className="skill-groups">
-            {skills.map((s) => (
-              <div className="skill-group" key={s.group}>
-                <h3>{s.group}</h3>
-                <ul>
-                  {s.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </div>
+          <h3 className="subhead subhead-tight">Core stack</h3>
+          <ul className="core">
+            {coreSkills.map((name) => (
+              <li key={name}>
+                <Icon name={name} />
+                <span>{name}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         </Reveal>
 
         <Reveal>
-          <div className="education" aria-labelledby="education-title">
-            <h3 className="subhead" id="education-title">
-              Education
-            </h3>
-            <ul className="edu-list">
-              {education.map((e) => (
-                <li key={e.school}>
-                  <div>
-                    <p className="edu-degree">{e.degree}</p>
-                    <p className="edu-school">{e.school}</p>
-                  </div>
-                  <p className="edu-when">{e.when}</p>
-                </li>
-              ))}
-            </ul>
+          <div className="groups">
+            {skillGroups.map((g) => (
+              <div className="group" key={g.group}>
+                <h3>{g.group}</h3>
+                <p>{g.items.join(", ")}</p>
+              </div>
+            ))}
           </div>
         </Reveal>
       </div>
@@ -409,9 +424,30 @@ function Skills() {
   );
 }
 
+function Education() {
+  return (
+    <section className="education" aria-labelledby="education-title">
+      <div className="wrap edu-inner">
+        <h2 className="edu-heading" id="education-title">
+          Education
+        </h2>
+        <ul className="edu-list">
+          {education.map((e) => (
+            <li key={e.school}>
+              <p className="edu-degree">{e.degree}</p>
+              <p className="edu-school">{e.school}</p>
+              <p className="edu-when">{e.when}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
-    <section className="section" id="contact" aria-labelledby="contact-title">
+    <section className="section contact-section" id="contact" aria-labelledby="contact-title">
       <div className="wrap contact">
         <Reveal>
           <h2 className="display" id="contact-title">
@@ -420,8 +456,8 @@ function Contact() {
         </Reveal>
         <Reveal delay={60}>
           <p className="lead">
-            I&rsquo;m looking for a backend or full-stack engineering role where I can own features
-            from the schema to the screen. Email is the fastest way to reach me.
+            I&rsquo;m looking for a backend or full-stack role where I can own features from the
+            schema to the screen.
           </p>
         </Reveal>
         <Reveal delay={120}>
@@ -487,6 +523,7 @@ export default function App() {
         <Experience />
         <Projects />
         <Skills />
+        <Education />
         <Contact />
       </main>
       <Footer />
