@@ -13,6 +13,7 @@ import {
   person,
   contact,
   atAGlance,
+  heroFacts,
   roles,
   projects,
   moreProjects,
@@ -132,43 +133,81 @@ function Nav() {
   );
 }
 
+const slug = (name) => `project-${name.toLowerCase().replace(/\s+/g, "-")}`;
+
 function Hero() {
   return (
     <section className="hero" id="top" aria-labelledby="hero-title">
-      <div className="wrap hero-inner">
-        <Reveal>
-          <p className="hero-kicker">
-            <span className="kicker-part">
-              <span className="dot" aria-hidden="true" />
-              Software engineer in {person.location.split(",")[0]}
-            </span>
-            <span className="kicker-sep" aria-hidden="true">
-              ·
-            </span>
-            <span className="kicker-part">Open to new roles</span>
-          </p>
-        </Reveal>
-        <Reveal delay={60}>
-          <h1 className="hero-name" id="hero-title">
-            {person.name}
-          </h1>
-        </Reveal>
-        <Reveal delay={120}>
-          <p className="hero-lead">
-            I build backend services, data pipelines and the products that run on them, mostly in
-            Python, TypeScript and Go.
-          </p>
-        </Reveal>
-        <Reveal delay={180}>
-          <div className="hero-actions">
-            <ExternalLink className="btn btn-primary" href={contact.resume}>
-              View resume
-            </ExternalLink>
-            <a className="btn btn-plain" href={`mailto:${contact.email}`}>
-              Email me
+      <div className="wrap">
+        <div className="hero-grid">
+          <div className="hero-main">
+            <Reveal>
+              <p className="hero-kicker">
+                <span className="dot" aria-hidden="true" />
+                Open to backend and full-stack roles
+              </p>
+            </Reveal>
+            <Reveal delay={60}>
+              <h1 className="hero-name" id="hero-title">
+                {person.name}
+              </h1>
+            </Reveal>
+            <Reveal delay={100}>
+              <p className="hero-role">
+                Software engineer building backend services, data pipelines and the products on top
+                of them.
+              </p>
+            </Reveal>
+            <Reveal delay={140}>
+              <p className="hero-intro">
+                At work that has meant replacing manual fuel reporting with Python and PostgreSQL
+                pipelines. On my own projects I design, test and measure systems end to end, from an
+                LLM verification engine to a release tracker at 94% test coverage.
+              </p>
+            </Reveal>
+            <Reveal delay={180}>
+              <div className="hero-actions">
+                <ExternalLink className="btn btn-primary" href={contact.resume}>
+                  View resume
+                </ExternalLink>
+                <a className="btn btn-ghost" href="#projects">
+                  See projects
+                </a>
+              </div>
+            </Reveal>
+          </div>
+
+          <Reveal delay={200} className="hero-side">
+            <dl className="hero-facts">
+              {heroFacts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
+                  <dd>{f.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+
+        <nav className="hero-work" aria-label="Selected work">
+          <div className="hero-work-head">
+            <p>Selected work</p>
+            <a href="#projects" className="hero-work-all">
+              All projects
             </a>
           </div>
-        </Reveal>
+          <ul>
+            {projects.map((p) => (
+              <li key={p.name}>
+                <a href={`#${slug(p.name)}`}>
+                  <img src={p.image} alt="" width="1600" height="1200" />
+                  <span className="hw-name">{p.name}</span>
+                  <span className="hw-kind">{p.kind}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </section>
   );
@@ -293,7 +332,11 @@ function Showcase({ project, index }) {
   const { name, kind, summary, highlights, metrics, stack, links } = project;
   const hasLinks = links.demo || links.source || links.private;
   return (
-    <article className={`showcase ${index % 2 ? "flip" : ""}`} aria-labelledby={`p-${index}`}>
+    <article
+      className={`showcase ${index % 2 ? "flip" : ""}`}
+      id={slug(name)}
+      aria-labelledby={`p-${index}`}
+    >
       <Reveal className="showcase-visual">
         <Visual project={project} />
       </Reveal>

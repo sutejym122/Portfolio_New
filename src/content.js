@@ -24,6 +24,14 @@ export const contact = {
   resume: "/Sutej_Yadavanahalli_Manjunath_Resume.pdf",
 };
 
+// Short facts beside the hero introduction.
+export const heroFacts = [
+  { label: "Currently", value: "Software Engineer, Full Stack at Kwality Transport Owners Club" },
+  { label: "Focus", value: "APIs, data pipelines and LLM-backed products" },
+  { label: "Core stack", value: "Python, TypeScript, Go, PostgreSQL" },
+  { label: "Based in", value: "Bengaluru, India. Open to remote and relocation" },
+];
+
 // Shown in the contact section so recruiters can qualify quickly.
 export const atAGlance = [
   { label: "Looking for", value: "Backend, full-stack and product engineering roles" },
@@ -97,8 +105,8 @@ export const projects = [
     stack: ["TypeScript", "Node.js", "Express", "PostgreSQL", "pgvector", "Redis", "MCP", "Docker", "AWS ECS Fargate"],
     links: { private: true },
     image: jaanchImg,
-    alt: "Jaanch pipeline: a suspicious message goes through claim extraction and entity resolution, then SEBI, RBI and regulatory guidance adapters, then deterministic validation, ending in a report where each finding is confirmed, contradicted, unresolved or source unavailable.",
-    caption: "How a check flows through the engine. The repository is private.",
+    alt: "Jaanch evidence report for a suspicious investment message: the extracted claims and entity on the left, and findings on the right marking the SEBI registration and guaranteed returns claims as contradicted and the RBI approval claim as source unavailable.",
+    caption: "Product mockup of an evidence report, based on Jaanch's verification flow. The repository is private.",
   },
   {
     name: "TracePilot",
@@ -166,8 +174,8 @@ export const moreProjects = [
     stack: ["Django REST Framework", "PostGIS", "PostgreSQL", "React", "Leaflet"],
     links: {},
     image: mapsImg,
-    alt: "MAPS data flow: New Jersey district geometries are imported into PostGIS, served by a Django REST Framework API, and shown on a React and Leaflet map.",
-    caption: "Data flow of the MAPS feature.",
+    alt: "OPRA mock election map of New Jersey with congressional districts colored by the leading candidate, school markers, and a President Voting Results panel for District 07.",
+    caption: "The map view with real New Jersey district boundaries and sample mock-election results.",
   },
   {
     name: "FitForge",
